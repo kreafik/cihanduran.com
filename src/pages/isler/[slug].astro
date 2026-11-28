@@ -13,6 +13,7 @@ import QuoteCta from '../../components/QuoteCta.astro';
 import Icon from '../../components/Icon.astro';
 import { getAllWork, type Work } from '../../lib/work';
 import { media } from '../../lib/media';
+import shootScopeJson from '../../data/shoot-scope.json';
 import { buildWorkSchema } from '../../lib/schema.mjs';
 import { whatsappLink } from '../../site.config.mjs';
 import { t } from '../../i18n';
@@ -48,10 +49,11 @@ const titleFull = `${w.name} ${what} | Cihan Duran`;
 const title = titleFull.length <= 60 ? titleFull : `${w.name} | Cihan Duran`.slice(0, 60);
 const photoCount = shoot?.photos.length ?? 0;
 const videoCount = shoot?.videos.length ?? 0;
+const scope = shoot ? (shootScopeJson as Record<string, string>)[shoot.slug] : undefined;
 const description = (
   w.summary
     ? `${w.summary} ${d?.sector ?? ''}${d?.location ? `, ${d.location}` : ''}.`
-    : `${w.name} için ${shoot!.category.toLocaleLowerCase('tr-TR')} çekimi: ${photoCount} fotoğraf${videoCount ? `, ${videoCount} video` : ''}. Drone ve fotoğraf, Cihan Duran.`
+    : `${w.name} için ${shoot!.category.toLocaleLowerCase('tr-TR')} çekimi: ${photoCount} fotoğraf${videoCount ? `, ${videoCount} video` : ''}. ${scope ?? 'Drone ve fotoğraf'}, Cihan Duran.`
 ).replace(/\s+/g, ' ').slice(0, 155);
 
 const preloadImage = hero.type === 'video' && hero.poster ? { href: hero.poster } : hero.type === 'image' ? { href: hero.src, srcset: hero.srcset, sizes: '100vw' } : undefined;
@@ -82,6 +84,7 @@ const quoteMsg = `Merhaba Cihan Bey, ${w.name} projesini inceledim; benzer bir p
     <dl class="facts">
       <div><dt>Kategori</dt><dd>{groupLabel}</dd></div>
       {d?.location && <div><dt>Konum</dt><dd>{d.location}</dd></div>}
+      {scope && <div><dt>Çekim kapsamı</dt><dd>{scope}</dd></div>}
       {photoCount > 0 && <div><dt>Fotoğraf</dt><dd>{photoCount}</dd></div>}
       {videoCount > 0 && <div><dt>Video</dt><dd>{videoCount}</dd></div>}
       {d?.languages && <div><dt>Site dilleri</dt><dd>{d.languages.join(', ')}</dd></div>}
