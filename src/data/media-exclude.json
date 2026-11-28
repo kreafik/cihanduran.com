@@ -1,6 +1,15 @@
 {
   "_açıklama": "Sitede gösterilmeyecek medya: <kategori-slug>/<proje-slug>/<dosya-adı (uzantısız)>. scripts/optimize-media.mjs bunları üretmez; test manifest'te kalmadığını denetler.",
   "photos": [
-    "yatlar-tekneler/axopar/axopar-20"
+    "yatlar-tekneler/axopar/axopar-20",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-01",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-08",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-09",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-10",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-11",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-12",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-13",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-14",
+    "yatlar-tekneler/barbaros-yachting-babylon/barbaros-yachting-babylon-15"
   ]
 }
