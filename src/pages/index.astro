@@ -13,6 +13,7 @@ import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../site.config.mjs';
 import { t } from '../i18n';
 import { buildHomeSchema } from '../lib/schema.mjs';
+import { KREAFIK } from '../lib/kreafik.mjs';
 
 const allWork = await getCollection('isler');
 const liveSites = allWork.filter((w) => w.data.url).length;
@@ -32,7 +33,7 @@ const liveSites = allWork.filter((w) => w.data.url).length;
   <MediaCinema class="home-cinema" media={site.heroVideo.mp4 ? { type: 'video', src: site.heroVideo.mp4, webm: site.heroVideo.webm, poster: site.heroVideo.poster, label: "Bodrum'un drone ile havadan görüntüsü" } : { type: 'placeholder', label: 'drone videosu' }} words={['Havadan.', 'Koddan.']}>
     <div slot="caption" class="cinema-cap">
       <h2>Drone ile fotoğraf ve video çekimi</h2>
-      <p>Villa, yat, otel ve etkinlikler için 4K hava çekimi. Bugüne kadar {site.stats.shoots} çekim teslim edildi.</p>
+      <p>Villa, yat, otel ve etkinlikler için 4K hava çekimi. Bugüne kadar {site.stats.shoots} çekim teslim edildi. Çekimler, Kreafik'in <a href={KREAFIK.video}>drone ve video prodüksiyon</a> ekibiyle yapılır.</p>
       <a class="btn btn-primary" href="/drone-cekimi-bodrum">Drone çekimi hizmeti</a>
     </div>
   </MediaCinema>
@@ -49,6 +50,9 @@ const liveSites = allWork.filter((w) => w.data.url).length;
       <h2 id="hakkimda-baslik">Çekimden yayına tek muhatap</h2>
       <p>
         {site.stats.years} yıldır çekim, kurgu ve yazılım geliştirme süreçlerini bizzat yürütüyorum. Projeniz boyunca tek bir muhatapla çalışırsınız; ilk görüşmede belirlenen hedefler teslime kadar aynı kişi tarafından takip edilir.
+      </p>
+      <p>
+        Bodrum'daki <a href={KREAFIK.home}>{KREAFIK.name}</a>'nın kurucusuyum. <a href={KREAFIK.webDesign}>Bodrum web tasarım</a> ve yazılım projelerini Kreafik çatısı altında yürütüyorum.
       </p>
       <p>
         Yapay zeka; kod, metin ve test süreçlerini hızlandırmak için kullanılır. Tasarım kararları ve kalite kontrolü her aşamada insan denetimindedir.

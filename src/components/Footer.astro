@@ -6,8 +6,12 @@ import { site } from '../site.config.mjs';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { getCategories } from '../lib/categories';
+import { KREAFIK, KREAFIK_IN_CONTENT } from '../lib/kreafik.mjs';
 
 const year = new Date().getFullYear();
+// build.format 'file': derlemede adres "/hakkimda.html" olarak gelir.
+const path = Astro.url.pathname.replace(/(\/index)?\.html$|\/$/, '') || '/';
+const showKreafik = !KREAFIK_IN_CONTENT.has(path);
 const services = (await getCollection('hizmetler')).sort((a, b) => a.data.order - b.data.order);
 const categories = await getCategories();
 const pages = [
@@ -54,6 +58,7 @@ const stats = [
             <li><a href={site.phoneHref}>Telefon</a></li>
             {site.email && <li><a href={`mailto:${site.email}`}>E-posta</a></li>}
             <li><a href={site.github} target="_blank" rel="me noopener">GitHub</a></li>
+            {showKreafik && <li><a href={KREAFIK.home} target="_blank" rel="noopener">{KREAFIK.name}</a></li>}
           </ul>
         </div>
       </nav>

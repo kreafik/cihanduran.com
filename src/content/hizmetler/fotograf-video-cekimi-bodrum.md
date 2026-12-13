@@ -63,6 +63,14 @@ workCategory: fotograf
 whatsappMessage: Merhaba Cihan Bey, fotoğraf ve video çekimi için teklif almak istiyorum.
 ---
 
+## Emlak, otel ve yat çekimlerinde yaklaşım
+
+Satılık ya da kiralık bir mülkte [villa ve emlak fotoğraf çekimi](https://kreafik.com/villa-ev-cekimi/) iç mekânla başlar, dış cephe ve bahçeyle tamamlanır. İlanın ilk karesinde hangi alanın görüneceği, mülkün öne çıkan özelliklerine göre ön görüşmede belirlenir.
+
+Konaklama ve denizcilik işletmelerinde [otel ve yat fotoğraf çekimi](https://kreafik.com/otel-motoryat-cekimi/) aynı planla ilerler: otelde oda, havuz ve ortak alanlar; teknede kabin, güverte ve seyir hâlindeki görüntüler. Görsellerin yayınlanacağı kanal (Booking, Airbnb, kiralama platformu ya da broşür) teslim boyutlarını belirler.
+
+Fotoğrafın tek başına yetmediği durumlarda kısa bir [tanıtım filmi](https://kreafik.com/tanitim-filmi/) mekânı baştan sona gezdirir; sosyal medya için dikey kesimler aynı çekimden hazırlanır.
+
 ## Kategoriye göre referanslar
 
 Tamamlanan çekimler alanlarına göre ayrı sayfalarda yer alır: [villa ve emlak çekimleri](/isler/villalar-gayrimenkul), [yat ve tekne çekimleri](/isler/yatlar-tekneler), [otel çekimleri](/isler/oteller), [restoran ve beach club çekimleri](/isler/restoran-kafe-beach), [kurumsal tanıtım çekimleri](/isler/marka-kurumsal) ve [etkinlik çekimleri](/isler/etkinlikler). Her projenin sayfasında çekimin bütün fotoğrafları ve videoları bulunur.
@@ -70,3 +78,5 @@ Tamamlanan çekimler alanlarına göre ayrı sayfalarda yer alır: [villa ve eml
 ## Hizmet bölgesi
 
 Çekimler Bodrum yarımadasının tamamında yapılır: Bodrum merkez, Yalıkavak, Gölköy-Türkbükü, Gündoğan, Torba, Turgutreis, Gümüşlük, Ortakent ve Bitez. Muğla genelinde Marmaris, Fethiye, Göcek ve Datça'da da çekim yapılır. Hava görüntüsü için [drone çekimi](/drone-cekimi-bodrum) aynı çekim gününe eklenebilir.
+
+Çekimler Kreafik Reklam Ajansı ekibiyle birlikte yapılır; ajansın örnek işleri ve teklif için [Kreafik'in işler sayfasına](https://kreafik.com/isler/) bakabilirsiniz.

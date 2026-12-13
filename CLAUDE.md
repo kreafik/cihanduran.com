@@ -10,7 +10,7 @@ Mimari, komutlar ve yayın adımları: [README.md](README.md). Tasarım kararlar
 2. **Yayındaki adresi değiştirme.** Zorunluysa `LEGACY_REDIRECTS`'e 301 ekle ve `tests/routing.test.mjs`'e test yaz.
 3. **Kullanıcı ajanına göre farklı içerik verme** (eski Vercel middleware'i Google'ı bu yüzden kaybetti).
 4. **Uydurma güven sinyali yok:** sayı, lisans, müşteri yorumu, ekipman. Bilinmeyen → `TODO(cihan)` + görünür yer tutucu. `dist/`'e "TODO" sızmaz (test var).
-5. **Kimlik yalnız "Cihan Duran".** "Kreafik" sitede geçmez (test var).
+5. **Site kimliği "Cihan Duran".** Kreafik Reklam Ajansı (Cihan'ın kurucusu olduğu ajans) yalnız metin içi, konuyla ilgili bağlantılarla geçer; başlıklarda yer almaz. kreafik.com bağlantıları takipli (nofollow yok), sayfa başına en fazla 4, bir sayfadan aynı adrese tek bağlantı; metin içinde Kreafik'e bağlanan sayfa `src/lib/kreafik.mjs` → `KREAFIK_IN_CONTENT`'e eklenir (footer bağlantısı orada gizlenir). Person şemasında `worksFor` @id `https://kreafik.com/#ajans` değişmez (test var).
 6. **AI sohbeti yok** (maliyet). `openai` / `/api/chat` eklenmez.
 7. **Emoji ikon yok, Tailwind yok.** İkonlar `src/components/Icon.astro`.
 8. **Mobil önce:** 360/390/768/1024/1440'ta yatay taşma yok; dokunma hedefi ≥ 44px; < 900px'te dock yerine `MobileTabBar`.

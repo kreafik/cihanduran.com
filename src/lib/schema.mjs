@@ -1,13 +1,14 @@
 // JSON-LD üreticileri. Yalnız sayfada gerçekten görünen bilgiler kullanılır.
 import { site } from '../site.config.mjs';
+import { KREAFIK } from './kreafik.mjs';
 
 const ctx = 'https://schema.org';
 const abs = (p) => (p === '/' ? `${site.origin}/` : `${site.origin}${p}`);
 export const ORG_ID = `${site.origin}/#cihanduran`;
-export const PERSON_ID = `${site.origin}/#kisi`;
+export const PERSON_ID = `${site.origin}/#person`;
 
 // Sayfada tanımlı olmayan bir @id'ye yalnız bağlantı vermek Google'da "adsız creator" sayılır: kişi her yerde adıyla yazılır.
-const creator = { '@type': 'Person', '@id': PERSON_ID, name: site.name, url: abs('/hakkimda') };
+const creator = { '@type': 'Person', '@id': PERSON_ID, name: site.name, url: abs('/') };
 export const IMAGE_LICENSE_PATH = '/gorsel-kullanim';
 /** Search Console "Görüntü meta verileri": creator, creditText, copyrightNotice, license, acquireLicensePage. */
 export const imageRights = () => ({
@@ -30,11 +31,12 @@ const person = () => ({
   '@type': 'Person',
   '@id': PERSON_ID,
   name: site.name,
-  url: abs('/hakkimda'),
-  jobTitle: 'Drone pilotu ve yapay zeka destekli yazılım geliştiricisi',
+  url: abs('/'),
+  jobTitle: 'Kurucu',
   address,
-  worksFor: orgRef,
-  sameAs: [site.github],
+  // Kimlik kreafik.com'daki şemayla aynı (@id değişmez).
+  worksFor: { '@type': 'Organization', '@id': KREAFIK.orgId, name: KREAFIK.name, url: KREAFIK.home },
+  sameAs: [site.github, KREAFIK.about],
 });
 
 /** @param {{ name: string, path?: string }[]} items */

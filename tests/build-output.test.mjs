@@ -142,9 +142,27 @@ test('görsel meta verisi (Search Console): her ImageObject lisans alanlarını 
   assert.ok(images > 100, `ImageObject sayısı beklenenden az: ${images}`);
 });
 
-test('yasaklı içerik yok: Kreafik markası, AI sohbet kalıntısı', () => {
+test('Kreafik: site kimliği değil; bağlantılar takipli, sayfa başına ≤ 4, aynı adrese tek bağlantı', () => {
+  let linked = 0;
+  for (const p of indexable) {
+    assert.ok(!title(p.html).includes('Kreafik'), `${p.path}: başlıkta Kreafik`);
+    const links = [...p.html.matchAll(/<a\s[^>]*href="(https:\/\/kreafik\.com[^"]*)"[^>]*>/g)];
+    assert.ok(links.length <= 4, `${p.path}: ${links.length} kreafik.com bağlantısı`);
+    const hrefs = links.map((m) => m[1]);
+    assert.equal(new Set(hrefs).size, hrefs.length, `${p.path}: aynı kreafik.com adresine birden fazla bağlantı`);
+    for (const m of links) assert.ok(!/nofollow/.test(m[0]), `${p.path}: nofollow ${m[1]}`);
+    if (links.length) linked++;
+  }
+  assert.equal(linked, indexable.length, 'her sayfa Kreafik’e en az bir bağlantı verir (footer ya da metin)');
+  const person = (path) => jsonLd(indexable.find((q) => q.path === path).html).flat().find((b) => b['@type'] === 'Person');
+  const pr = person('/');
+  assert.equal(pr['@id'], 'https://cihanduran.com/#person');
+  assert.equal(pr.worksFor['@id'], 'https://kreafik.com/#ajans');
+  assert.ok(pr.sameAs.includes('https://kreafik.com/hakkimizda/'));
+});
+
+test('yasaklı içerik yok: AI sohbet kalıntısı, iç not', () => {
   for (const p of pages) {
-    assert.ok(!p.html.includes('Kreafik'), `${p.path}: "Kreafik"`);
     assert.ok(!/openai|\/api\/chat/i.test(p.html), `${p.path}: AI sohbet kalıntısı`);
     assert.ok(!p.html.includes('TODO'), `${p.path}: iç not (TODO) yayına sızmış`);
   }

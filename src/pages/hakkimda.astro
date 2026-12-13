@@ -8,6 +8,7 @@ import QuoteCta from '../components/QuoteCta.astro';
 import { site } from '../site.config.mjs';
 import { t } from '../i18n';
 import { getCategories } from '../lib/categories';
+import { KREAFIK } from '../lib/kreafik.mjs';
 
 const services = (await getCollection('hizmetler')).sort((a, b) => a.data.order - b.data.order);
 const categories = await getCategories();
@@ -23,7 +24,7 @@ const categories = await getCategories();
       <Breadcrumb items={[{ name: t('nav.home'), path: '/' }, { name: t('nav.about') }]} />
       <h1>Cihan Duran</h1>
       <p class="lead">
-        Bodrum merkezli olarak {site.stats.years} yıldır fotoğraf ve video prodüksiyonu ile yazılım geliştirme alanlarında çalışıyorum. Bugüne kadar {site.stats.software} yazılım projesi ve {site.stats.shoots} fotoğraf ve video çekimi teslim ettim.
+        Bodrum merkezli olarak {site.stats.years} yıldır fotoğraf ve video prodüksiyonu ile yazılım geliştirme alanlarında çalışıyorum. Bugüne kadar {site.stats.software} yazılım projesi ve {site.stats.shoots} fotoğraf ve video çekimi teslim ettim. Bodrum'daki <a href={KREAFIK.home}>{KREAFIK.name}</a>'nın kurucusuyum.
       </p>
     </header>
     {site.portrait && (
@@ -38,7 +39,7 @@ const categories = await getCategories();
         <strong>Fotoğraf ve video prodüksiyonu.</strong> Villa, yat ve oteller için drone ve yer çekimleri. Görseller ilan portallarında, rezervasyon sayfalarında ve sosyal medyada kullanılmak üzere hazırlanır.
       </p>
       <p>
-        <strong>Yapay zeka destekli yazılım.</strong> İşletmeler için hızlı, çok dilli ve arama motorlarına hazır web siteleri, yönetim panelleri ve otomasyonlar. Seçili çalışmalar <a href="/isler">projeler</a> sayfasında yer alır.
+        <strong>Yapay zeka destekli yazılım.</strong> İşletmeler için hızlı, çok dilli ve arama motorlarına hazır web siteleri, yönetim panelleri ve otomasyonlar. <a href={KREAFIK.webDesign}>Bodrum web tasarım</a> işlerini Kreafik çatısı altında yapıyorum. Seçili çalışmalar <a href="/isler">projeler</a> sayfasında yer alır.
       </p>
 
       <h2>Çalışma prensipleri</h2>
