@@ -59,3 +59,17 @@ export function mergeWork(sites, shoots) {
 
   return out.sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order);
 }
+
+/**
+ * Listede öğeden sonra gelen n öğe (sona gelince başa döner). "Benzer projeler" için:
+ * her sayfa farklı komşularını gösterir, böylece kategorideki her proje en az n iç bağlantı alır
+ * (hep ilk n projeyi göstermek bağlantıları birkaç sayfada toplardı).
+ * @template T @param {T[]} list @param {T} item @param {number} n @returns {T[]}
+ */
+export function neighbors(list, item, n) {
+  const i = list.indexOf(item);
+  if (i < 0) return list.slice(0, n);
+  const out = [];
+  for (let k = 1; k < list.length && out.length < n; k++) out.push(list[(i + k) % list.length]);
+  return out;
+}

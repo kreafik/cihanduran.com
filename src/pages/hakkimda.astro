@@ -7,8 +7,10 @@ import Placeholder from '../components/Placeholder.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import { site } from '../site.config.mjs';
 import { t } from '../i18n';
+import { getCategories } from '../lib/categories';
 
 const services = (await getCollection('hizmetler')).sort((a, b) => a.data.order - b.data.order);
+const categories = await getCategories();
 ---
 <Desktop
   title="Hakkımda | Cihan Duran, Bodrum"
@@ -56,6 +58,11 @@ const services = (await getCollection('hizmetler')).sort((a, b) => a.data.order 
       <h2>Hizmetler</h2>
       <ul>
         {services.map((s) => <li><a href={`/${s.id}`}>{s.data.name}</a>: {s.data.tagline.toLocaleLowerCase('tr-TR')}</li>)}
+      </ul>
+
+      <h2>Referans projeler</h2>
+      <ul>
+        {categories.map((c) => <li><a href={c.path}>{c.entry.data.title}</a>: {c.count} proje</li>)}
       </ul>
 
       <p class="muted">Açık kaynak çalışmalar: <a href={site.github} rel="me noopener" target="_blank">GitHub</a></p>

@@ -1,0 +1,38 @@
+---
+// Proje kategorileri: /isler ve kategori sayfalarında yapışkan bağlantı şeridi. Gerçek bağlantılar
+// (eski #kategori filtresi değil): Google her kategori sayfasını ayrı adres olarak görür.
+import { getCategories } from '../lib/categories';
+import { getAllWork } from '../lib/work';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+const cats = await getCategories();
+const total = (await getAllWork()).length;
+const links = [{ path: '/isler', label: 'Tümü', count: total, slug: undefined as string | undefined }, ...cats];
+---
+<nav class="cat-nav" aria-label="Proje kategorileri">
+  <ul>
+    {links.map((c) => (
+      <li><a href={c.path} aria-current={c.slug === current ? 'page' : undefined}>{c.label} <small>{c.count}</small></a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .cat-nav { position: sticky; top: var(--menubar-h); z-index: 5; margin: 2.25rem 0 2rem; padding: 0.75rem 0; background: linear-gradient(var(--c-bg) 70%, transparent); }
+  .cat-nav ul { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; list-style: none; padding: 0; margin: 0; }
+  .cat-nav ul::-webkit-scrollbar { display: none; }
+  .cat-nav li { flex: none; }
+  .cat-nav a {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-height: 44px; padding: 0.45rem 1rem;
+    border-radius: var(--r-pill);
+    background: var(--c-surface); color: var(--c-text);
+    font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; text-decoration: none;
+  }
+  .cat-nav a:hover { background: var(--c-surface-2); }
+  .cat-nav small { color: var(--c-muted); font-weight: 500; }
+  .cat-nav a[aria-current='page'] { background: var(--c-text); color: var(--c-bg); }
+  .cat-nav a[aria-current='page'] small { color: rgb(28 28 30 / 0.6); }
+  @media (max-width: 899px) { .cat-nav { top: 52px; } }
+</style>

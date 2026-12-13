@@ -103,7 +103,7 @@ const others = (await getCollection('hizmetler')).filter((s) => s.id !== entry.i
     <ul class="work-grid">
       {work.map((w) => <li><WorkCard work={w} /></li>)}
     </ul>
-    <p class="more"><a class="btn btn-ghost" href={isSoftware ? '/isler#yazilim' : '/isler'}>Tüm projeler</a></p>
+    <p class="more"><a class="btn btn-ghost" href={isSoftware ? '/isler/yazilim' : '/isler'}>{isSoftware ? 'Tüm web sitesi referansları' : 'Tüm projeler'}</a></p>
   </section>
 
   <Process title="Çalışma süreci" steps={d.process} />

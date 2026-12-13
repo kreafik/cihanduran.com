@@ -1,0 +1,93 @@
+---
+// Kategori sayfası (/isler/oteller vb.): anahtar kelimeli başlık ve giriş, kategorinin bütün projeleri,
+// kapsam metni (bağlam içi bağlantılar) ve ilgili hizmetler. Kategorideki her proje buradan bağlantı alır.
+import { render } from 'astro:content';
+import Desktop from '../../layouts/Desktop.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import CategoryNav from '../CategoryNav.astro';
+import WorkCard from '../WorkCard.astro';
+import QuoteCta from '../QuoteCta.astro';
+import Icon from '../Icon.astro';
+import { fillCount, type Category } from '../../lib/categories';
+import { media } from '../../lib/media';
+import { buildCategorySchema } from '../../lib/schema.mjs';
+import { whatsappLink } from '../../site.config.mjs';
+import { t } from '../../i18n';
+
+interface Props { category: Category }
+const { category: c } = Astro.props;
+const d = c.entry.data;
+const { Content } = await render(c.entry);
+const description = fillCount(d.description, c.count);
+const lead = fillCount(d.lead, c.count);
+const photos = c.items.reduce((n, w) => n + (w.shoot?.photos.length ?? 0), 0);
+const videos = c.items.reduce((n, w) => n + (w.shoot?.videos.length ?? 0), 0);
+const sites = c.items.filter((w) => w.site).length;
+const firstPhoto = c.items.find((w) => w.cover.kind === 'photo');
+const ogImage = firstPhoto?.shoot ? media.photoSrc(firstPhoto.shoot, firstPhoto.shoot.photos[0], 1600) : undefined;
+const facts = [
+  { n: c.count, l: 'proje' },
+  ...(photos ? [{ n: photos, l: 'fotoğraf' }] : []),
+  ...(videos ? [{ n: videos, l: 'video' }] : []),
+  ...(sites ? [{ n: sites, l: 'yayındaki web sitesi' }] : []),
+];
+---
+<Desktop title={d.seoTitle} description={description} path={c.path} ogImage={ogImage} jsonLd={buildCategorySchema(c, d.title, description, c.items)}>
+  <header class="container head">
+    <Breadcrumb items={[{ name: t('nav.home'), path: '/' }, { name: t('nav.work'), path: '/isler' }, { name: c.label }]} />
+    <h1>{d.title}</h1>
+    <p class="lead">{lead}</p>
+    <ul class="facts">
+      {facts.map((f) => <li><strong>{f.n}</strong> {f.l}</li>)}
+    </ul>
+    <div class="actions">
+      <a class="btn btn-whatsapp" href={whatsappLink(d.whatsappMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Teklif alın</a>
+      <a class="btn btn-ghost" href={d.services[0].href}>{d.services[0].label}</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <CategoryNav current={c.slug} />
+    <ul class="grid">
+      {c.items.map((w, i) => <li><WorkCard work={w} headingLevel="h2" eager={i < 4} /></li>)}
+    </ul>
+  </div>
+
+  <section class="section container body" aria-labelledby="ilgili-hizmetler">
+    <div class="prose"><Content /></div>
+    <aside class="services">
+      <h2 id="ilgili-hizmetler">İlgili hizmetler</h2>
+      <ul>
+        {d.services.map((s) => (
+          <li><a class="link-arrow" href={s.href}>{s.label}<span class="la-icon"><Icon name="arrow" size={14} /></span></a></li>
+        ))}
+      </ul>
+    </aside>
+  </section>
+
+  <QuoteCta title="Projeniz için teklif alın" message={d.whatsappMessage} />
+</Desktop>
+
+<style>
+  .head { padding-top: clamp(2rem, 1.5rem + 3vw, 4rem); }
+  .head h1 { margin-top: 1.25rem; font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.4rem); letter-spacing: -0.04em; line-height: 1.02; max-width: 20ch; }
+  .lead { margin-top: 1.1rem; max-width: 62ch; font-size: var(--fs-md); line-height: 1.5; color: rgb(245 245 247 / 0.84); }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.4rem; padding: 0; list-style: none; color: var(--c-muted); }
+  .facts strong { color: var(--c-text); font-size: var(--fs-md); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 2.25rem 1.25rem; list-style: none; padding: 0; }
+
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+  .body .prose :global(p) { color: rgb(245 245 247 / 0.86); }
+  .body .prose > :global(:first-child) { margin-top: 0; }
+  .services { position: sticky; top: 5rem; padding: 1.4rem 1.5rem; border-radius: var(--r-window); background: var(--c-surface); }
+  .services h2 { font-size: var(--fs-md); }
+  .services ul { list-style: none; padding: 0; margin-top: 0.75rem; display: grid; gap: 0.35rem; }
+  .services a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 899px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .services { position: static; }
+  }
+</style>

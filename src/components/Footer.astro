@@ -5,9 +5,11 @@ import { t } from '../i18n';
 import { site } from '../site.config.mjs';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import { getCategories } from '../lib/categories';
 
 const year = new Date().getFullYear();
 const services = (await getCollection('hizmetler')).sort((a, b) => a.data.order - b.data.order);
+const categories = await getCategories();
 const pages = [
   { href: '/isler', label: t('nav.work') },
   { href: '/hakkimda', label: t('nav.about') },
@@ -36,6 +38,10 @@ const stats = [
         <div>
           <p class="col-title">Hizmetler</p>
           <ul>{services.map((s) => <li><a href={`/${s.id}`}>{s.data.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="col-title">Projeler</p>
+          <ul>{categories.map((c) => <li><a href={c.path}>{c.label}</a></li>)}</ul>
         </div>
         <div>
           <p class="col-title">Site</p>
@@ -100,7 +106,7 @@ const stats = [
     pointer-events: none;
   }
 
-  .top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr); gap: clamp(2rem, 1rem + 4vw, 5rem); }
+  .top { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.9fr); gap: clamp(2rem, 1rem + 4vw, 5rem); }
   .id-brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--c-text); text-decoration: none; }
   .id-mark {
     display: inline-grid; place-items: center;
@@ -112,7 +118,7 @@ const stats = [
   .id-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 750; letter-spacing: -0.03em; }
   .id-text { margin-top: 1rem; max-width: 40ch; color: rgb(245 245 247 / 0.72); font-size: var(--fs-base); line-height: 1.5; }
 
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
   .col-title { color: var(--c-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
   .cols ul { list-style: none; padding: 0; margin-top: 0.75rem; }
   .cols a {
@@ -171,7 +177,6 @@ const stats = [
   @media (max-width: 899px) {
     .top { grid-template-columns: 1fr; }
     .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .cols > div:last-child { grid-column: 1 / -1; }
     .cols a { min-height: 44px; }
     .stats { grid-template-columns: 1fr; }
     .stats li + li { border-left: 0; border-top: 0.5px solid rgb(255 255 255 / 0.09); }

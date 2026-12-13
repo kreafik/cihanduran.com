@@ -129,8 +129,9 @@ export function buildPageSchema(type, name, path) {
  * @param {{ slug: string, name: string, kind: string, summary?: string, groups: {label: string}[], site?: any, shoot?: any }} work
  * @param {string | undefined} image mutlak ya da kök göreli kapak adresi
  * @param {string[]} [photoUrls] galeri görselleri (mutlak)
+ * @param {{ label: string, path: string }} [category] breadcrumb'daki kategori sayfası
  */
-export function buildWorkSchema(work, image, photoUrls = []) {
+export function buildWorkSchema(work, image, photoUrls = [], category) {
   const path = `/isler/${work.slug}`;
   const d = work.site?.data;
   const what = work.kind === 'site' ? 'web sitesi' : work.kind === 'shoot' ? 'fotoğraf ve video çekimi' : 'çekim ve web sitesi';
@@ -148,7 +149,12 @@ export function buildWorkSchema(work, image, photoUrls = []) {
       ...(d?.languages && { inLanguage: d.languages }),
       about: { '@type': 'Organization', name: work.name, ...(d?.url && { url: d.url }) },
     },
-    buildBreadcrumb([{ name: 'Ana sayfa', path: '/' }, { name: 'Projeler', path: '/isler' }, { name: work.name, path }]),
+    buildBreadcrumb([
+      { name: 'Ana sayfa', path: '/' },
+      { name: 'Projeler', path: '/isler' },
+      ...(category ? [{ name: category.label, path: category.path }] : []),
+      { name: work.name, path },
+    ]),
   ];
   if (photoUrls.length) {
     blocks.push({
@@ -161,4 +167,30 @@ export function buildWorkSchema(work, image, photoUrls = []) {
     });
   }
   return blocks;
+}
+
+/**
+ * Kategori sayfası (/isler/<kategori>): CollectionPage + projelerin ItemList'i + breadcrumb.
+ * @param {{ label: string, path: string }} category
+ * @param {string} name sayfa başlığı (h1)
+ * @param {string} description
+ * @param {{ name: string, slug: string }[]} items
+ */
+export function buildCategorySchema(category, name, description, items) {
+  return [
+    {
+      '@context': ctx,
+      '@type': 'CollectionPage',
+      name,
+      description,
+      url: abs(category.path),
+      about: { '@id': ORG_ID },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/isler/${w.slug}`), name: w.name })),
+      },
+    },
+    buildBreadcrumb([{ name: 'Ana sayfa', path: '/' }, { name: 'Projeler', path: '/isler' }, { name: category.label, path: category.path }]),
+  ];
 }

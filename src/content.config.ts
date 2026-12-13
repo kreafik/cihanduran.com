@@ -28,7 +28,8 @@ const hizmetler = defineCollection({
       /** Hero görseli için portfolyo çekimi (media manifest slug'ı) */
       heroShoot: z.string().optional(),
       proof: z.array(z.object({ value: z.string(), label: z.string() })),
-      scope: z.array(z.object({ title: z.string(), desc: z.string(), icon: z.string().optional(), shoot: z.string().optional() })),
+      /** category: ilgili proje kategorisi sayfası (/isler/<category>) */
+      scope: z.array(z.object({ title: z.string(), desc: z.string(), icon: z.string().optional(), shoot: z.string().optional(), category: z.string().optional() })),
       process: z.array(z.object({ title: z.string(), desc: z.string() })),
       faq: z.array(z.object({ q: z.string(), a: z.string() })),
       workCategory: category,
@@ -62,4 +63,28 @@ const isler = defineCollection({
     }),
 });
 
-export const collections = { hizmetler, isler };
+/**
+ * Proje kategorisi sayfaları. Dosya adı = iş grubunun slug'ı = adres (ör. oteller.md → /isler/oteller).
+ * `{count}` yer tutucusu derlemede o kategorideki proje sayısıyla değiştirilir.
+ */
+const kategoriler = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/kategoriler' }),
+  schema: z.object({
+    lang,
+    order: z.number(),
+    /** <h1> */
+    title: z.string(),
+    /** <title> (≤ 60 karakter) */
+    seoTitle: z.string().max(60),
+    /** meta description; {count} ile birlikte ≤ 155 karakter */
+    description: z.string().max(155),
+    lead: z.string(),
+    /** İş sayfalarında "Diğer {noun} projeleri" */
+    noun: z.string(),
+    /** İlgili hizmetler: anahtar kelimeli bağlantı metinleri */
+    services: z.array(z.object({ href: z.string(), label: z.string() })).min(1),
+    whatsappMessage: z.string(),
+  }),
+});
+
+export const collections = { hizmetler, isler, kategoriler };

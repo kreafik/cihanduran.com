@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Footer.astro"
+        ],
+        "createdAt": "2026-12-13T13:48:47.068Z",
+        "reason": "Claude: L173 is the aria-hidden footer watermark (.sign, commented 'silik imza'); gradient is a top-to-bottom alpha fade, not decorative heading/metric text; predates this session"
+      }
+    ]
+  }
+}

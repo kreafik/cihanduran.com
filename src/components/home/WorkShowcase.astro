@@ -26,7 +26,7 @@ const [big1, big2, ...small] = pick.slice(0, 8);
       <p>Otel, yat, villa, marka ve web sitesi projelerinden bir seçki.</p>
     </div>
     <ul class="chips">
-      {groups.map((g) => <li><a href={`/isler#${g.slug}`}>{g.label} <small>{g.count}</small></a></li>)}
+      {groups.map((g) => <li><a href={`/isler/${g.slug}`}>{g.label} <small>{g.count}</small></a></li>)}
     </ul>
   </div>
 

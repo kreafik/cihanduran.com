@@ -4,16 +4,24 @@
 import Window from '../Window.astro';
 import Icon, { type IconName } from '../Icon.astro';
 import { media, shoots } from '../../lib/media';
+import { getCategories } from '../../lib/categories';
+import { getAllWork } from '../../lib/work';
 
-interface Item { title: string; desc: string; icon?: string; shoot?: string }
+interface Item { title: string; desc: string; icon?: string; shoot?: string; category?: string }
 interface Props { title: string; items: Item[]; service: string }
 const { title, items, service } = Astro.props;
 
 // Her konuya macOS ayarlar ikonları gibi ayrı renk.
 const TINTS = ['#0a84ff', '#30b0c7', '#ff9f0a', '#bf5af2', '#34c759', '#ff375f'];
+const cats = await getCategories();
+const all = await getAllWork();
+// Çekim bir siteyle birleşmişse sayfa adresi sitenin slug'ıdır (ör. artunc-hotel → /isler/artunc-otel).
+const workPath = (shootSlug: string) => `/isler/${all.find((w) => w.shoot?.slug === shootSlug)?.slug ?? shootSlug}`;
 const rows = items.map((it, i) => {
   const s = it.shoot ? shoots.find((x) => x.slug === it.shoot && x.photos.length) : undefined;
-  return { ...it, icon: (it.icon ?? 'check') as IconName, tint: TINTS[i % TINTS.length], shoot: s, id: `kapsam-${i}` };
+  const cat = it.category ? cats.find((c) => c.slug === it.category) : undefined;
+  if (it.category && !cat) throw new Error(`Kapsam kartındaki kategori bulunamadı: ${it.category}`);
+  return { ...it, icon: (it.icon ?? 'check') as IconName, tint: TINTS[i % TINTS.length], shoot: s, cat, id: `kapsam-${i}` };
 });
 ---
 <section class="section container" aria-labelledby="kapsam">
@@ -43,7 +51,8 @@ const rows = items.map((it, i) => {
             <div class="text">
               <h3><span class="glyph sm" aria-hidden="true"><Icon name={r.icon} size={15} /></span>{r.title}</h3>
               <p>{r.desc}</p>
-              {r.shoot && <a class="link-arrow" href={`/isler/${r.shoot.slug}`}>Örnek çekim: {r.shoot.project}<span class="la-icon"><Icon name="arrow" size={14} /></span></a>}
+              {r.shoot && <a class="link-arrow" href={workPath(r.shoot.slug)}>Örnek çekim: {r.shoot.project}<span class="la-icon"><Icon name="arrow" size={14} /></span></a>}
+              {r.cat && <a class="link-arrow" href={r.cat.path}>{r.cat.label}: {r.cat.count} proje<span class="la-icon"><Icon name="arrow" size={14} /></span></a>}
             </div>
           </article>
         ))}
@@ -137,7 +146,7 @@ const rows = items.map((it, i) => {
   .text { position: relative; padding: 0 1.75rem 1.75rem; margin-top: -1rem; }
   .text h3 { font-size: 1.3rem; letter-spacing: -0.02em; }
   .text p { margin-top: 0.6rem; max-width: 62ch; color: rgb(245 245 247 / 0.78); line-height: 1.55; }
-  .text .link-arrow { margin-top: 1rem; }
+  .text .link-arrow { margin-top: 1rem; margin-right: 1.5rem; }
 
   /* Mobil ve JS'siz: liste yok, tüm konular alt alta */
   .scope:not(.is-tabs) { grid-template-columns: 1fr; height: auto; }

@@ -3,44 +3,34 @@ import Desktop from '../../layouts/Desktop.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
-import { getAllWork, workGroups } from '../../lib/work';
+import CategoryNav from '../../components/CategoryNav.astro';
+import { getAllWork } from '../../lib/work';
 import { buildPageSchema } from '../../lib/schema.mjs';
 import { site } from '../../site.config.mjs';
 import { t } from '../../i18n';
 
 const all = await getAllWork();
-const groups = workGroups(all);
 const shootCount = all.filter((w) => w.shoot).length;
 const siteCount = all.filter((w) => w.site).length;
 ---
 <Desktop
-  title="Projeler: çekimler ve web siteleri | Cihan Duran"
-  description={`Otel, yat, villa, restoran ve marka çekimleri ile web siteleri: ${all.length} proje. Bodrum merkezli drone, fotoğraf ve yazılım.`}
+  title="Bodrum Drone, Fotoğraf ve Web Projeleri | Cihan Duran"
+  description={`Bodrum merkezli otel, yat, villa, restoran ve marka çekimleri ile web siteleri: ${all.length} proje. Fotoğrafları, videoları ve canlı siteleri inceleyin.`}
   path="/isler"
   jsonLd={buildPageSchema('CollectionPage', 'Projeler', '/isler')}
 >
   <header class="container head">
     <Breadcrumb items={[{ name: t('nav.home'), path: '/' }, { name: t('nav.work') }]} />
-    <h1>Projeler</h1>
+    <h1>Referans projeler</h1>
     <p class="lead">
-      {shootCount} çekim ve {siteCount} web sitesinden oluşan bir seçki. {site.stats.years} yıl içinde {site.stats.software} yazılım projesi ve {site.stats.shoots} fotoğraf ve video çekimi teslim edildi.
+      Bodrum merkezli olarak tamamlanan {shootCount} fotoğraf ve video çekimi ile {siteCount} web sitesi. Otellerden teknelere, villalardan restoranlara her projenin fotoğraflarını, videolarını ve canlı sitesini bu sayfalarda inceleyebilirsiniz. {site.stats.years} yılda teslim edilen toplam iş: {site.stats.software} yazılım projesi ve {site.stats.shoots} çekim.
     </p>
   </header>
 
   <div class="container">
-    <form class="filters" aria-label="Kategoriye göre filtrele" data-filters>
-      <label><input type="radio" name="kategori" value="tumu" checked /><span>Tümü <small>{all.length}</small></span></label>
-      {groups.map((g) => (
-        <label><input type="radio" name="kategori" value={g.slug} /><span>{g.label} <small>{g.count}</small></span></label>
-      ))}
-    </form>
-
-    <ul class="grid" data-grid>
-      {all.map((w, i) => (
-        <li data-groups={w.groups.map((g) => g.slug).join(' ')}>
-          <WorkCard work={w} headingLevel="h2" eager={i < 4} />
-        </li>
-      ))}
+    <CategoryNav />
+    <ul class="grid">
+      {all.map((w, i) => <li><WorkCard work={w} headingLevel="h2" eager={i < 4} /></li>)}
     </ul>
   </div>
 
@@ -48,46 +38,16 @@ const siteCount = all.filter((w) => w.site).length;
 </Desktop>
 
 <script>
-  // /isler#oteller → o kategori seçili açılır; seçim adrese yazılır (JS yoksa CSS süzgeci yine çalışır).
-  const form = document.querySelector<HTMLFormElement>('[data-filters]');
-  const grid = document.querySelector<HTMLElement>('[data-grid]');
-  if (form && grid) {
-    const apply = (value: string) => {
-      grid.querySelectorAll<HTMLElement>('li').forEach((li) => {
-        li.hidden = value !== 'tumu' && !(li.dataset.groups ?? '').split(' ').includes(value);
-      });
-    };
-    const fromHash = decodeURIComponent(location.hash.slice(1));
-    const radio = form.querySelector<HTMLInputElement>(`input[value="${CSS.escape(fromHash)}"]`);
-    if (radio) { radio.checked = true; apply(fromHash); }
-    form.addEventListener('change', (e) => {
-      const v = (e.target as HTMLInputElement).value;
-      apply(v);
-      history.replaceState(null, '', v === 'tumu' ? location.pathname : `#${v}`);
-    });
-  }
+  // Eski filtre adresleri (/isler#oteller) kategori sayfasına gider.
+  const slug = decodeURIComponent(location.hash.slice(1));
+  const target = document.querySelector<HTMLAnchorElement>(`.cat-nav a[href="/isler/${CSS.escape(slug)}"]`);
+  if (slug && target) location.replace(target.href);
 </script>
 
 <style>
   .head { padding-top: clamp(2rem, 1.5rem + 3vw, 4rem); }
   .head h1 { margin-top: 1.25rem; font-size: var(--fs-hero); letter-spacing: -0.04em; }
-  .lead { margin-top: 1rem; max-width: 60ch; font-size: var(--fs-md); color: rgb(245 245 247 / 0.82); }
-
-  .filters { position: sticky; top: var(--menubar-h); z-index: 5; display: flex; gap: 0.5rem; margin: 2.25rem 0 2rem; padding: 0.75rem 0; overflow-x: auto; scrollbar-width: none; background: linear-gradient(var(--c-bg) 70%, transparent); }
-  .filters::-webkit-scrollbar { display: none; }
-  .filters label { flex: none; }
-  .filters input { position: absolute; opacity: 0; pointer-events: none; }
-  .filters span {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    min-height: 40px; padding: 0.45rem 1rem;
-    border-radius: var(--r-pill);
-    background: var(--c-surface);
-    font-size: var(--fs-sm); font-weight: 600; cursor: pointer; white-space: nowrap;
-  }
-  .filters small { color: var(--c-muted); font-weight: 500; }
-  .filters input:checked + span { background: var(--c-text); color: var(--c-bg); }
-  .filters input:checked + span small { color: rgb(28 28 30 / 0.6); }
-  .filters input:focus-visible + span { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+  .lead { margin-top: 1rem; max-width: 62ch; font-size: var(--fs-md); line-height: 1.5; color: rgb(245 245 247 / 0.82); }
 
   .grid {
     display: grid;
@@ -96,6 +56,4 @@ const siteCount = all.filter((w) => w.site).length;
     list-style: none;
     padding: 0;
   }
-  .grid li[hidden] { display: none; }
-  @media (max-width: 899px) { .filters { top: 52px; } }
 </style>

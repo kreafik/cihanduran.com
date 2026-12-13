@@ -37,6 +37,8 @@ macOS koyu görünümü: menü çubuğu, dock, pencere çerçevesi (`Window.astr
 
 Portfolyo medyası git'e **girmez** (`media/`, `/Portfolyo/` .gitignore'da; ham arşiv Masaüstü'nde). Kodda medya adresi sabit yazılmaz: `src/lib/media.ts` (`media.photoSrc` vb.). İş listesi `src/lib/work.ts` (yazılım işleri + manifest çekimleri). Geliştirirken `npm run media` açık olmalı.
 
+Kategori sayfaları `/isler/<kategori>`: metinleri `src/content/kategoriler/<grup-slug>.md`. Manifeste yeni kategori eklenirse bu dosya yazılmadan derleme durur. Kategori bağlantısı her zaman gerçek adrestir (`/isler/oteller`), `#oteller` değil. İç bağlantı ve anahtar kelime haritası: `SEO_PLAN.md`.
+
 ## Bilinen açık işler
 
 - Görseller: `npm run check:placeholders`.

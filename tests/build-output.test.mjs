@@ -160,3 +160,55 @@ test('rakamlar sitede: 300+, 200+, 10+; yer tutucu sayı kalmadı', () => {
   }
   for (const p of pages) assert.ok(!p.html.includes('Sayı eklenecek'), p.path);
 });
+
+// --- İç bağlantılar ---------------------------------------------------------------
+const internalLinks = (html) => [...html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)(?:[#?][^"]*)?"/g)].map((m) => m[1] || '/');
+const KATEGORILER = ['yazilim', 'oteller', 'yatlar-tekneler', 'villalar-gayrimenkul', 'restoran-kafe-beach', 'marka-kurumsal', 'etkinlikler'];
+
+test('kategori sayfaları: her biri var, CollectionPage + ItemList + breadcrumb', () => {
+  for (const slug of KATEGORILER) {
+    const page = indexable.find((p) => p.path === `/isler/${slug}`);
+    assert.ok(page, `/isler/${slug} yok`);
+    const blocks = jsonLd(page.html);
+    const coll = blocks.find((b) => b['@type'] === 'CollectionPage');
+    assert.ok(coll?.mainEntity?.['@type'] === 'ItemList' && coll.mainEntity.numberOfItems > 0, slug);
+    assert.ok(types(page.html).includes('BreadcrumbList'), slug);
+  }
+});
+
+test('kategori bağlantıları gerçek adres: /isler#kategori kalmadı', () => {
+  for (const p of pages) assert.doesNotMatch(p.html, /href="\/isler#/, p.path);
+});
+
+test('iç bağlantıların hepsi var olan bir sayfaya gider', () => {
+  const paths = new Set(pages.map((p) => p.path));
+  for (const p of pages) {
+    for (const href of internalLinks(p.html)) {
+      if (/\.[a-z0-9]+$/i.test(href) || href.startsWith('/_astro/') || href.startsWith('/media/')) continue;
+      assert.ok(paths.has(href), `${p.path} → ${href} (kırık iç bağlantı)`);
+    }
+  }
+});
+
+test('yetim sayfa yok: her proje kendi kategori sayfasından ve en az 3 başka sayfadan bağlantı alır', () => {
+  const incoming = new Map(indexable.map((p) => [p.path, new Set()]));
+  for (const p of pages) for (const href of internalLinks(p.html)) if (href !== p.path) incoming.get(href)?.add(p.path);
+  for (const p of indexable) {
+    if (p.path === '/') continue;
+    assert.ok(incoming.get(p.path).size >= 3, `${p.path}: yalnız ${incoming.get(p.path).size} sayfadan bağlantı`);
+  }
+  for (const p of indexable.filter((x) => /^\/isler\/[^/]+$/.test(x.path) && !KATEGORILER.includes(x.path.slice(7)))) {
+    const crumb = jsonLd(p.html).find((b) => b['@type'] === 'BreadcrumbList');
+    const cat = crumb.itemListElement[2]?.item?.replace(CANONICAL_ORIGIN, '');
+    assert.ok(cat && KATEGORILER.includes(cat.slice(7)), `${p.path}: breadcrumb'da kategori yok`);
+    assert.ok(incoming.get(p.path).has(cat), `${p.path}: ${cat} sayfasından bağlantı almıyor`);
+  }
+});
+
+test('BreadcrumbList: son öğe dışındakilerde mutlak item adresi', () => {
+  for (const p of indexable) {
+    for (const b of jsonLd(p.html).filter((x) => x['@type'] === 'BreadcrumbList')) {
+      b.itemListElement.slice(0, -1).forEach((it) => assert.ok(it.item?.startsWith(`${CANONICAL_ORIGIN}/`), `${p.path}: "${it.name}" item yok`));
+    }
+  }
+});

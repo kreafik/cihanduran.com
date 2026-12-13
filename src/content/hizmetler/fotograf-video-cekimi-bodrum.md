@@ -3,8 +3,8 @@ order: 2
 name: Fotoğraf & Video
 title: Bodrum'da emlak, yat ve otel fotoğrafçılığı
 seoTitle: Bodrum Emlak, Yat ve Otel Fotoğrafçılığı | Cihan Duran
-description: Bodrum'da villa, daire, yat ve oteller için profesyonel fotoğraf ve video çekimi. İç mekân, dış mekân ve drone tek çekim gününde.
-lead: Alıcı ve misafir kararını önce görsellerle verir. Villaları, yatları ve otelleri doğru ışıkta, geniş açıyla ve gerçek renkleriyle fotoğraflıyor; gerektiğinde hava çekimiyle tamamlıyorum.
+description: Bodrum'da villa, yat, otel, restoran ve markalar için profesyonel fotoğraf ve video çekimi. İç mekân, dış mekân ve drone tek çekim gününde.
+lead: Alıcı ve misafir kararını ilk fotoğrafa bakarak verir. Villaları, yatları, otelleri ve restoranları doğru ışıkta, düz çizgilerle ve gerçek renkleriyle fotoğraflıyor; aynı gün drone ile mülkün konumunu ve çevresini tamamlıyorum.
 tagline: Emlak, yat ve otel
 heroShoot: artunc-hotel
 heroPlaceholder: fotoğraf — villa iç mekânı ya da güvertede gulet, doğal ışık, yatay
@@ -19,19 +19,28 @@ scope:
   - title: Villa ve daire
     icon: building
     shoot: elysium-lalin-evleri
+    category: villalar-gayrimenkul
     desc: Satış ve kiralama ilanları için iç mekân, dış cephe ve bahçe çekimleri. Düz çizgiler, doğru perspektif ve gerçek renkler.
   - title: Yat ve gulet
     icon: boat
     shoot: azimut-atlantis-51
+    category: yatlar-tekneler
     desc: Kabin, güverte ve seyir halindeki tekne çekimleri. Kiralama platformları ve broşürler için.
   - title: Otel ve kısa dönem kiralık
     icon: home
     shoot: noa-suite-hotel
+    category: oteller
     desc: Oda, havuz ve ortak alan çekimleri. Booking, Airbnb ve otelin kendi rezervasyon sitesi için uygun boyutlarda.
-  - title: Tanıtım videosu
+  - title: Restoran ve beach club
+    icon: camera
+    shoot: mucho-beach-club
+    category: restoran-kafe-beach
+    desc: Mekânın gündüz ve akşam atmosferi, tabaklar ve manzara. Menü, Google İşletme Profili ve sosyal medya için.
+  - title: Kurumsal tanıtım videosu
     icon: video
     shoot: gundogan-suites
-    desc: Mülkü ya da tekneyi baştan sona gezdiren kısa film; sosyal medya için dikey kesimlerle birlikte.
+    category: marka-kurumsal
+    desc: İşletmeyi, mülkü ya da tekneyi baştan sona gezdiren kısa film; sosyal medya için dikey kesimlerle birlikte.
 process:
   - title: Ön görüşme
     desc: Mülkün öne çıkan özellikleri ve görsellerin yayınlanacağı kanallar netleştirilir.
@@ -46,8 +55,18 @@ faq:
     a: Süre mülkün büyüklüğüne göre değişir; ön görüşmede net bir zaman planı paylaşılır.
   - q: Fotoğrafları nerelerde kullanabilirim?
     a: İlan portallarında, web sitenizde, sosyal medyada ve basılı broşürlerde kullanabilirsiniz. Her kanal için uygun boyutlar teslim edilir.
+  - q: Fotoğraf çekimi fiyatları nasıl belirlenir?
+    a: Fiyat; mülkün büyüklüğüne, çekilecek alan sayısına, video ve drone eklenip eklenmediğine göre belirlenir. Konum ve ihtiyacınız iletildiğinde 24 saat içinde net bir teklif paylaşılır.
   - q: Drone çekimi de eklenebilir mi?
     a: Evet. Yer ve hava çekimleri aynı gün yapılabilir; konumu ve manzarayı göstermenin en etkili yolu budur.
 workCategory: fotograf
 whatsappMessage: Merhaba Cihan Bey, fotoğraf ve video çekimi için teklif almak istiyorum.
 ---
+
+## Kategoriye göre referanslar
+
+Tamamlanan çekimler alanlarına göre ayrı sayfalarda yer alır: [villa ve emlak çekimleri](/isler/villalar-gayrimenkul), [yat ve tekne çekimleri](/isler/yatlar-tekneler), [otel çekimleri](/isler/oteller), [restoran ve beach club çekimleri](/isler/restoran-kafe-beach), [kurumsal tanıtım çekimleri](/isler/marka-kurumsal) ve [etkinlik çekimleri](/isler/etkinlikler). Her projenin sayfasında çekimin bütün fotoğrafları ve videoları bulunur.
+
+## Hizmet bölgesi
+
+Çekimler Bodrum yarımadasının tamamında yapılır: Bodrum merkez, Yalıkavak, Gölköy-Türkbükü, Gündoğan, Torba, Turgutreis, Gümüşlük, Ortakent ve Bitez. Muğla genelinde Marmaris, Fethiye, Göcek ve Datça'da da çekim yapılır. Hava görüntüsü için [drone çekimi](/drone-cekimi-bodrum) aynı çekim gününe eklenebilir.

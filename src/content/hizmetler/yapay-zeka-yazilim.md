@@ -1,10 +1,10 @@
 ---
 order: 3
 name: AI Destekli Yazılım
-title: Yapay zeka destekli web siteleri ve yazılımlar
-seoTitle: Yapay Zeka Destekli Web Sitesi ve Yazılım | Cihan Duran
-description: İşletmeler için hızlı, çok dilli ve arama motorlarına hazır web siteleri, paneller ve otomasyonlar. Geliştirme sürecinin her adımında yapay zeka.
-lead: Yapay zekayı tasarımdan koda, içerikten teste kadar geliştirme sürecinin her adımında kullanıyorum. Bu sayede projeler daha kısa sürede yayına giriyor; siteler hızlı açılıyor ve arama motorları tarafından doğru okunuyor.
+title: Yapay zeka destekli web tasarım ve yazılım
+seoTitle: Bodrum Web Tasarım ve AI Destekli Yazılım | Cihan Duran
+description: Bodrum'da otel, tekne kiralama, klinik ve yerel işletmeler için hızlı, çok dilli ve Google'a hazır web siteleri, paneller ve otomasyonlar.
+lead: Yapay zekayı tasarımdan koda, içerikten teste kadar geliştirme sürecinin her adımında kullanıyorum. Sonuç; daha kısa sürede yayına giren, telefonda hızlı açılan ve Google tarafından doğru okunan siteler. Tasarım kararları ve kalite kontrolü her aşamada bende kalır.
 tagline: Web sitesi, panel, otomasyon
 heroPlaceholder: ekran — müşteri sitelerinden kolaj ya da kod editörü, yatay
 proof:
@@ -17,6 +17,7 @@ proof:
 scope:
   - title: Kurumsal web siteleri
     icon: building
+    category: yazilim
     desc: Otel, tekne kiralama, klinik, hukuk bürosu, inşaat ve yerel işletmeler için hızlı açılan, mobil uyumlu ve arama motorlarına hazır siteler.
   - title: Çok dilli siteler
     icon: globe
@@ -39,6 +40,8 @@ process:
 faq:
   - q: Yapay zeka destekli geliştirme ne anlama geliyor?
     a: Sitenin bir yapay zeka aracına otomatik olarak ürettirilmesi anlamına gelmez. Tasarım kararları ve kalite kontrolü tarafımdan yürütülür; yapay zeka metin, kod ve test süreçlerini hızlandırmak için kullanılır.
+  - q: Web sitesi fiyatları nasıl belirlenir?
+    a: Fiyat; sayfa ve dil sayısına, rezervasyon ya da yönetim paneli gibi özel işlevlere ve metin ile görsellerin kim tarafından hazırlanacağına göre belirlenir. Kısa bir görüşmeden sonra kapsam, süre ve fiyat yazılı olarak paylaşılır.
   - q: Mevcut sitemi yenileyebilir misiniz?
     a: Evet. WordPress tabanlı siteler yeni altyapıya taşınabilir; eski adresler yönlendirildiği için arama motorlarındaki konumunuz korunur.
   - q: Google'da üst sıralara çıkacak mıyım?
@@ -48,3 +51,19 @@ faq:
 workCategory: yazilim
 whatsappMessage: Merhaba Cihan Bey, web sitesi ya da yazılım projesi için görüşmek istiyorum.
 ---
+
+## Sektörlere göre referanslar
+
+- **Otel ve konaklama:** [Artunç Boutique Hotel](/isler/artunc-otel), [Noa Suite Hotel](/isler/noa-suite-hotel), [Gündoğan Suites](/isler/gundogan-suites)
+- **Tekne kiralama:** [Sunset Gulet](/isler/sunset-gulet), [Lets Dance Yacht](/isler/lets-dance-yacht)
+- **Sağlık:** [Dr. İsmet Hisar](/isler/dr-ismet-hisar), [Akademi Analiz](/isler/akademi-analiz)
+- **Hukuk:** [Av. Sare Perdecioğlu](/isler/sare-perdecioglu)
+- **İnşaat ve doğal taş:** [Narin Mermer](/isler/narin-mermer), [Aslantaş İnşaat](/isler/aslantas-insaat), [Bodrum Kayrak](/isler/bodrum-kayrak)
+- **Emlak ve villa projeleri:** [Safir Villaları](/isler/safir-villalari), [Mucho Real Estate](/isler/mucho-real-estate)
+- **Güzellik ve bakım:** [Pearl Beauty Bodrum](/isler/pearl-beauty), [Bodrum Massage](/isler/htb-massage)
+
+Yayındaki bütün siteler [web sitesi referansları](/isler/yazilim) sayfasında yer alır.
+
+## Çekim ve site birlikte
+
+Sitenin görselleri de gerekiyorsa [fotoğraf ve video çekimi](/fotograf-video-cekimi-bodrum) ile [drone çekimi](/drone-cekimi-bodrum) aynı takvimde planlanır. Fotoğraflar sayfa düzenine göre çekildiği için sitede kırpılmadan, doğru oranda kullanılır.

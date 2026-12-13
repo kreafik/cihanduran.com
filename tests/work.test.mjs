@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeWork } from '../src/lib/work-core.mjs';
+import { mergeWork, neighbors } from '../src/lib/work-core.mjs';
 
 const shoot = (slug, category = 'Oteller', categorySlug = 'oteller') => ({
   category, categorySlug, project: slug.toUpperCase(), slug,
@@ -42,4 +42,19 @@ test('olmayan çekime bağlanan site hata fırlatır', () => {
 test('sıralama: öne çıkanlar önce, sonra order', () => {
   const w = mergeWork([site('b', { order: 2 }), site('a', { order: 9, featured: true })], [shoot('c')]);
   assert.deepEqual(w.map((x) => x.slug).slice(0, 2), ['a', 'b']);
+});
+
+test('neighbors: sonraki n öğe, sona gelince başa döner, kendisi yok', () => {
+  const list = ['a', 'b', 'c', 'd', 'e'];
+  assert.deepEqual(neighbors(list, 'b', 2), ['c', 'd']);
+  assert.deepEqual(neighbors(list, 'e', 3), ['a', 'b', 'c']);
+  assert.deepEqual(neighbors(['a', 'b'], 'a', 4), ['b']);
+  assert.deepEqual(neighbors(['a'], 'a', 4), []);
+});
+
+test('neighbors: her öğe en az n kez komşu olarak gösterilir (iç bağlantı dağılımı)', () => {
+  const list = Array.from({ length: 12 }, (_, i) => `p${i}`);
+  const seen = new Map(list.map((x) => [x, 0]));
+  for (const x of list) for (const y of neighbors(list, x, 4)) seen.set(y, seen.get(y) + 1);
+  for (const [x, n] of seen) assert.equal(n, 4, x);
 });

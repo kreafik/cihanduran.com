@@ -1,5 +1,5 @@
 ---
-// Çekim kategorileri: kapak fotoğraflı büyük karolar → /isler#kategori
+// Çekim kategorileri: kapak fotoğraflı büyük karolar → /isler/<kategori> (kategori sayfası)
 import { media, shoots } from '../../lib/media';
 
 // Kategori kapağı için seçilen çekim (yoksa kategorinin ilk fotoğraflı çekimi).
@@ -17,18 +17,18 @@ const cats = shoots.reduce<Map<string, { label: string; slug: string; count: num
 <section class="section container" aria-labelledby="kategoriler">
   <div class="section-head">
     <h2 id="kategoriler">Çekim kategorileri</h2>
-    <p>Her kategoride tamamlanmış çekimleri inceleyebilirsiniz.</p>
+    <p>Her kategori sayfasında o alandaki çekimlerin tamamı yer alır.</p>
   </div>
   <ul class="tiles">
     {[...cats.values()].map((c) => (
       <li>
-        <a class="tile" href={`/isler#${c.slug}`}>
+        <a class="tile" href={`/isler/${c.slug}`}>
           {c.cover && (
             <img src={media.photoSrc(c.cover, c.cover.photos[0], 640)} srcset={media.photoSrcset(c.cover, c.cover.photos[0])}
               sizes="(max-width: 599px) 100vw, (max-width: 1099px) 50vw, 33vw" width={c.cover.photos[0].w} height={c.cover.photos[0].h}
               alt="" loading="lazy" decoding="async" />
           )}
-          <span class="t-text"><strong>{c.label}</strong><small>{c.count} çekim</small></span>
+          <span class="t-text"><strong>{c.label}</strong><small>{c.count} proje</small></span>
         </a>
       </li>
     ))}
