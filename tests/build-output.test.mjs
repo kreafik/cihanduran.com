@@ -116,6 +116,29 @@ test('JSON-LD geçerli ve sayfa türüne uygun', () => {
   assert.ok(by('/isler/narin-mermer').includes('CreativeWork'));
 });
 
+test('görsel meta verisi (Search Console): her ImageObject lisans alanlarını taşır, creator adıyla yazılır', () => {
+  const walk = (node, visit) => {
+    if (Array.isArray(node)) return node.forEach((n) => walk(n, visit));
+    if (node && typeof node === 'object') { visit(node); Object.values(node).forEach((v) => walk(v, visit)); }
+  };
+  let images = 0;
+  for (const p of indexable) {
+    walk(jsonLd(p.html), (n) => {
+      if (n.creator) assert.ok(n.creator['@type'] && n.creator.name, `${p.path}: creator türü/adı yok`);
+      if (n['@type'] !== 'ImageObject') return;
+      images++;
+      for (const k of ['contentUrl', 'creditText', 'copyrightNotice', 'license', 'acquireLicensePage']) {
+        assert.ok(n[k], `${p.path}: ImageObject "${k}" eksik`);
+      }
+      for (const k of ['license', 'acquireLicensePage']) {
+        const path = new URL(n[k]).pathname;
+        assert.ok(indexable.some((q) => q.path === path), `${p.path}: ${k} sayfası yok (${path})`);
+      }
+    });
+  }
+  assert.ok(images > 100, `ImageObject sayısı beklenenden az: ${images}`);
+});
+
 test('yasaklı içerik yok: Kreafik markası, AI sohbet kalıntısı', () => {
   for (const p of pages) {
     assert.ok(!p.html.includes('Kreafik'), `${p.path}: "Kreafik"`);

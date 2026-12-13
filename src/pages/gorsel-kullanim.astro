@@ -1,0 +1,63 @@
+---
+// Görsellerin lisans sayfası: JSON-LD ImageObject "license" alanı buraya bağlanır (schema.mjs → IMAGE_LICENSE_PATH).
+// TODO(cihan): metni onaylayın; kredi satırı ve izin koşulları sizin kararınız.
+import { buildPageSchema } from '../lib/schema.mjs';
+import Desktop from '../layouts/Desktop.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { site, whatsappLink } from '../site.config.mjs';
+import { t } from '../i18n';
+
+const msg = 'Merhaba Cihan Bey, sitenizdeki bir görseli kullanmak için izin almak istiyorum. Görselin bulunduğu sayfa: ';
+---
+<Desktop
+  title="Görsel Kullanım Koşulları ve Lisans | Cihan Duran"
+  description="cihanduran.com'daki fotoğraf, video ve drone çekimlerinin telif hakkı, kullanım izni ve lisans talebi, kullanımda yer alacak kredi satırı."
+  path="/gorsel-kullanim"
+  jsonLd={buildPageSchema('WebPage', 'Görsel kullanım koşulları', '/gorsel-kullanim')}
+>
+  <div class="container wrap">
+    <header>
+      <Breadcrumb items={[{ name: t('nav.home'), path: '/' }, { name: 'Görsel kullanım koşulları' }]} />
+      <h1>Görsel kullanım koşulları</h1>
+      <p class="lead">Bu sitedeki fotoğraf ve videoların telif hakkı, kullanım izni ve kredi satırı.</p>
+    </header>
+
+    <div class="prose">
+      <h2>Telif hakkı</h2>
+      <p>
+        Sitede yayınlanan fotoğraf, video ve drone çekimlerinin telif hakkı, aksi yazılı olarak kararlaştırılmadıkça
+        {site.name}'a aittir (5846 sayılı Fikir ve Sanat Eserleri Kanunu).
+      </p>
+
+      <h2>Çekim yapılan işletmeler</h2>
+      <p>Çekimin yapıldığı işletmenin görselleri hangi mecralarda kullanacağı, çekim öncesindeki anlaşmayla belirlenir.</p>
+
+      <h2 id="izin">İzin ve lisans talebi</h2>
+      <p>
+        Görselleri web sitesi, sosyal medya, basılı yayın, reklam ya da haberde kullanmak için önceden yazılı izin gerekir.
+        Talebinizde görselin bulunduğu sayfanın adresini ve kullanım alanını belirtin.
+      </p>
+      <p class="actions">
+        <a class="btn btn-whatsapp" href={whatsappLink(msg)} target="_blank" rel="noopener">WhatsApp ile izin isteyin</a>
+        <a class="btn btn-ghost" href="/iletisim">İletişim</a>
+      </p>
+
+      <h2>Kredi satırı</h2>
+      <p>
+        İzin verilen kullanımlarda görselin yanında <strong>Fotoğraf: {site.name} (cihanduran.com)</strong> satırı yer alır.
+        Web sayfalarında bu satır <a href="/">cihanduran.com</a> adresine bağlantı verir.
+      </p>
+    </div>
+  </div>
+</Desktop>
+
+<style>
+  .wrap { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  header { max-width: var(--measure); margin-bottom: 2rem; }
+  h1 { margin-top: 1rem; font-size: var(--fs-xl); }
+  .lead { margin-top: 0.75rem; color: var(--c-muted); font-size: var(--fs-md); }
+  .prose { color: var(--c-muted); }
+  .prose strong, .prose h2 { color: var(--c-text); }
+  .prose h2 { font-size: var(--fs-lg); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>

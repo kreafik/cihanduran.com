@@ -6,6 +6,18 @@ const abs = (p) => (p === '/' ? `${site.origin}/` : `${site.origin}${p}`);
 export const ORG_ID = `${site.origin}/#cihanduran`;
 export const PERSON_ID = `${site.origin}/#kisi`;
 
+// Sayfada tanımlı olmayan bir @id'ye yalnız bağlantı vermek Google'da "adsız creator" sayılır: kişi her yerde adıyla yazılır.
+const creator = { '@type': 'Person', '@id': PERSON_ID, name: site.name, url: abs('/hakkimda') };
+export const IMAGE_LICENSE_PATH = '/gorsel-kullanim';
+/** Search Console "Görüntü meta verileri": creator, creditText, copyrightNotice, license, acquireLicensePage. */
+export const imageRights = () => ({
+  creator,
+  creditText: site.name,
+  copyrightNotice: `© ${site.name}`,
+  license: abs(IMAGE_LICENSE_PATH),
+  acquireLicensePage: abs('/iletisim'),
+});
+
 const address = { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: site.country };
 const areaServed = [
   { '@type': 'City', name: 'Bodrum' },
@@ -101,7 +113,7 @@ export function buildProjectSchema(entry, image) {
       description: d.summary,
       url: abs(path),
       ...(d.year && { dateCreated: String(d.year) }),
-      creator: { '@id': PERSON_ID },
+      creator,
       ...(image && { image: new URL(image, site.origin).href }),
       inLanguage: d.languages,
       about: { '@type': 'Organization', name: d.name, ...(d.url && { url: d.url }) },
@@ -142,7 +154,7 @@ export function buildWorkSchema(work, image, photoUrls = [], category) {
       name: `${work.name} ${what}`,
       ...(work.summary && { description: work.summary }),
       url: abs(path),
-      creator: { '@id': PERSON_ID },
+      creator,
       genre: work.groups.map((g) => g.label).join(', '),
       ...(image && { image: new URL(image, site.origin).href }),
       ...(d?.year && { dateCreated: String(d.year) }),
@@ -162,8 +174,8 @@ export function buildWorkSchema(work, image, photoUrls = [], category) {
       '@type': 'ImageGallery',
       name: `${work.name} galerisi`,
       url: abs(path),
-      creator: { '@id': PERSON_ID },
-      image: photoUrls.slice(0, 20).map((u) => ({ '@type': 'ImageObject', contentUrl: u, creator: { '@id': PERSON_ID } })),
+      creator,
+      image: photoUrls.slice(0, 20).map((u) => ({ '@type': 'ImageObject', contentUrl: u, url: u, ...imageRights() })),
     });
   }
   return blocks;
