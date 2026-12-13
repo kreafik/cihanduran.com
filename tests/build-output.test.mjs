@@ -124,7 +124,10 @@ test('görsel meta verisi (Search Console): her ImageObject lisans alanlarını 
   let images = 0;
   for (const p of indexable) {
     walk(jsonLd(p.html), (n) => {
+      // Yalnız {"@id": …} olan düğüm Google'da "geçersiz nesne türü" (ör. ProfilePage mainEntity, creator).
+      assert.ok(!(n['@id'] && !n['@type']), `${p.path}: türsüz @id başvurusu ${n['@id']}`);
       if (n.creator) assert.ok(n.creator['@type'] && n.creator.name, `${p.path}: creator türü/adı yok`);
+      if (n['@type'] === 'ProfilePage') assert.ok(n.mainEntity?.['@type'] === 'Person' && n.mainEntity.name, `${p.path}: ProfilePage mainEntity`);
       if (n['@type'] !== 'ImageObject') return;
       images++;
       for (const k of ['contentUrl', 'creditText', 'copyrightNotice', 'license', 'acquireLicensePage']) {

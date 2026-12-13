@@ -24,6 +24,19 @@ const areaServed = [
   { '@type': 'AdministrativeArea', name: 'Muğla' },
 ];
 
+// Başka sayfadaki düğüme yalnız @id ile bağlanmak Google'da "geçersiz nesne türü" hatası verir; tür ve ad hep yazılır.
+const orgRef = { '@type': 'ProfessionalService', '@id': ORG_ID, name: site.name, url: abs('/') };
+const person = () => ({
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: site.name,
+  url: abs('/hakkimda'),
+  jobTitle: 'Drone pilotu ve yapay zeka destekli yazılım geliştiricisi',
+  address,
+  worksFor: orgRef,
+  sameAs: [site.github],
+});
+
 /** @param {{ name: string, path?: string }[]} items */
 export function buildBreadcrumb(items) {
   return {
@@ -52,27 +65,17 @@ export function buildHomeSchema() {
       address,
       geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
       areaServed,
-      founder: { '@id': PERSON_ID },
+      founder: { '@type': 'Person', '@id': PERSON_ID, name: site.name },
       sameAs: [site.github],
     },
-    {
-      '@context': ctx,
-      '@type': 'Person',
-      '@id': PERSON_ID,
-      name: site.name,
-      url: abs('/hakkimda'),
-      jobTitle: 'Drone pilotu ve yapay zeka destekli yazılım geliştiricisi',
-      address,
-      worksFor: { '@id': ORG_ID },
-      sameAs: [site.github],
-    },
+    { '@context': ctx, ...person() },
     {
       '@context': ctx,
       '@type': 'WebSite',
       url: abs('/'),
       name: site.name,
       inLanguage: 'tr-TR',
-      publisher: { '@id': ORG_ID },
+      publisher: orgRef,
     },
   ];
 }
@@ -89,7 +92,7 @@ export function buildServiceSchema(entry) {
       serviceType: d.name,
       description: d.description,
       url: abs(path),
-      provider: { '@id': ORG_ID },
+      provider: orgRef,
       areaServed: d.workCategory === 'yazilim' ? { '@type': 'Country', name: 'Türkiye' } : areaServed,
     },
     buildBreadcrumb([{ name: 'Ana sayfa', path: '/' }, { name: d.name, path }]),
@@ -130,7 +133,7 @@ export function buildPageSchema(type, name, path) {
       '@type': type,
       name,
       url: abs(path),
-      ...(type === 'ProfilePage' ? { mainEntity: { '@id': PERSON_ID } } : { about: { '@id': ORG_ID } }),
+      ...(type === 'ProfilePage' ? { mainEntity: person() } : { about: orgRef }),
     },
     buildBreadcrumb([{ name: 'Ana sayfa', path: '/' }, { name, path }]),
   ];
@@ -196,7 +199,7 @@ export function buildCategorySchema(category, name, description, items) {
       name,
       description,
       url: abs(category.path),
-      about: { '@id': ORG_ID },
+      about: orgRef,
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: items.length,
