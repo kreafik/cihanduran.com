@@ -35,8 +35,8 @@ const person = () => ({
   jobTitle: 'Kurucu',
   address,
   // Kimlik kreafik.com'daki şemayla aynı (@id değişmez).
-  worksFor: { '@type': 'Organization', '@id': KREAFIK.orgId, name: KREAFIK.name, url: KREAFIK.home },
-  sameAs: [site.github, KREAFIK.about],
+  worksFor: { '@type': 'Organization', '@id': KREAFIK.orgId, name: KREAFIK.name, url: KREAFIK.home, sameAs: KREAFIK.social },
+  sameAs: [...site.social, site.github, KREAFIK.about],
 });
 
 /** @param {{ name: string, path?: string }[]} items */
@@ -62,13 +62,15 @@ export function buildHomeSchema() {
       name: site.name,
       url: abs('/'),
       image: `${site.origin}/og-default.png`,
+      // Bilgi paneli logosu: damla simgesi (Logo.astro), beyaz zeminde siyah, kare; Google en az 112×112 ister.
+      logo: { '@type': 'ImageObject', url: abs(site.logo), contentUrl: abs(site.logo), width: 512, height: 512, ...imageRights() },
       telephone: site.phone.replace(/\s/g, ''),
       ...(site.email && { email: site.email }),
       address,
       geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
       areaServed,
       founder: { '@type': 'Person', '@id': PERSON_ID, name: site.name },
-      sameAs: [site.github],
+      sameAs: [...site.social, site.github],
     },
     { '@context': ctx, ...person() },
     {

@@ -12,6 +12,10 @@ export const site = {
   country: 'TR',
   geo: { lat: 37.0344, lng: 27.4305 },
   github: 'https://github.com/kreafik',
+  // Cihan'ın kişisel hesapları (şemada Person/ProfessionalService sameAs). Ajans hesapları src/lib/kreafik.mjs → social.
+  social: ['https://www.instagram.com/cj.exe/', 'https://www.facebook.com/cjohndoe'],
+  // Şema logosu: damla simgesi, 512×512 PNG.
+  logo: '/assets/favicon/logo.png',
   // Cihan'ın beyanı (2026-11-26). Sitedeki bütün rakamlar buradan gelir; başka sayı uydurulmaz.
   stats: { software: '300+', shoots: '200+', years: '10+' },
   // Hero arka plan videosu (kendi drone çekimin): public/video/ altına koy. Boşken aurora tek başına kalır.

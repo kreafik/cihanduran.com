@@ -159,6 +159,16 @@ test('Kreafik: site kimliği değil; bağlantılar takipli, sayfa başına ≤ 4
   assert.equal(pr['@id'], 'https://cihanduran.com/#person');
   assert.equal(pr.worksFor['@id'], 'https://kreafik.com/#ajans');
   assert.ok(pr.sameAs.includes('https://kreafik.com/hakkimizda/'));
+  assert.ok(pr.worksFor.sameAs.includes('https://www.instagram.com/kreafik.ajans/'), 'Kreafik düğümünde Instagram yok');
+});
+
+test('ana sayfa işletme şemasında logo var', () => {
+  const blocks = jsonLd(indexable.find((q) => q.path === '/').html).flat();
+  const org = blocks.find((b) => b['@type'] === 'ProfessionalService');
+  assert.equal(org.logo?.url, 'https://cihanduran.com/assets/favicon/logo.png');
+  const person = blocks.find((b) => b['@type'] === 'Person');
+  assert.ok(person.sameAs.includes('https://www.instagram.com/cj.exe/'), 'kişisel Instagram Person sameAs’ta yok');
+  assert.ok(!person.sameAs.includes('https://www.instagram.com/kreafik.ajans/'), 'ajans hesabı kişiye bağlanmış');
 });
 
 test('yasaklı içerik yok: AI sohbet kalıntısı, iç not', () => {

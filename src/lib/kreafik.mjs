@@ -8,6 +8,8 @@ export const KREAFIK = {
   about: 'https://kreafik.com/hakkimizda/',
   webDesign: 'https://kreafik.com/bodrum-web-tasarim/',
   video: 'https://kreafik.com/video/',
+  // Ajansın sosyal hesapları: yalnız şemadaki Kreafik düğümünün sameAs'ında (Cihan Duran kişisinin değil).
+  social: ['https://www.instagram.com/kreafik.ajans/', 'https://www.facebook.com/kreafik/'],
 };
 
 // Bu sayfalar metin içinde Kreafik'e bağlanır; footer'daki ana sayfa bağlantısı burada verilmez
